@@ -1,0 +1,30 @@
+# clangd looks for compile_commands.json next to each file and in a build/
+# folder, but the presets write it to build/<preset>/. Point it at the debug
+# one: run `cmake --preset debug` once before opening the editor.
+CompileFlags:
+  CompilationDatabase: build/debug
+---
+# An impl/ header, opened on its own, includes its parent header, which
+# includes the impl/ header back at its end. clangd's preamble cannot hold
+# that, says so once, and parses the file correctly anyway.
+If:
+  PathMatch: include/kafka_corosio/(.*/)?impl/.*\.hpp
+Diagnostics:
+  Suppress: pp_including_mainfile_in_preamble
+---
+# capy and corosio, where go-to-definition lands: not our code, and their own
+# sources are not in our compile database.
+If:
+  PathMatch: build/.*
+CompileFlags:
+  Add: [-ferror-limit=0]
+Diagnostics:
+  Suppress: "*"
+---
+# The aliases are used by the headers that include config.hpp, never by
+# config.hpp itself.
+If:
+  PathMatch: include/kafka_corosio/detail/config\.hpp
+Diagnostics:
+  ClangTidy:
+    Remove: misc-unused-alias-decls

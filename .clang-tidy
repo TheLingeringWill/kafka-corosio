@@ -1,0 +1,57 @@
+---
+# Disabled on purpose:
+#   bugprone-easily-swappable-parameters   too noisy for (topic, partition, offset) style APIs
+#   *-magic-numbers                         the Kafka wire format is full of fixed sizes and codes
+#   cppcoreguidelines-pro-bounds-*          byte-level encoding needs pointer arithmetic
+#   misc-include-cleaner                    fights the umbrella headers of capy/corosio
+#   misc-non-private-member-variables-*     plain request/response structs are fine
+#   modernize-use-trailing-return-type      style choice
+#   readability-identifier-length           i, n, ec, ioc are fine
+# Kept on purpose (coroutine lifetime bugs):
+#   cppcoreguidelines-avoid-reference-coroutine-parameters
+#   cppcoreguidelines-avoid-capturing-lambda-coroutines
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  clang-analyzer-*,
+  concurrency-*,
+  cppcoreguidelines-*,
+  -cppcoreguidelines-avoid-magic-numbers,
+  -cppcoreguidelines-pro-bounds-pointer-arithmetic,
+  -cppcoreguidelines-pro-bounds-constant-array-index,
+  misc-*,
+  -misc-include-cleaner,
+  -misc-non-private-member-variables-in-classes,
+  modernize-*,
+  -modernize-use-trailing-return-type,
+  performance-*,
+  portability-*,
+  readability-*,
+  -readability-identifier-length,
+  -readability-magic-numbers
+WarningsAsErrors: '*'
+HeaderFilterRegex: '.*/include/kafka_corosio/.*'
+FormatStyle: file
+CheckOptions:
+  # snake_case, like capy, corosio and the standard library.
+  readability-identifier-naming.NamespaceCase: lower_case
+  readability-identifier-naming.ClassCase: lower_case
+  readability-identifier-naming.StructCase: lower_case
+  readability-identifier-naming.EnumCase: lower_case
+  readability-identifier-naming.EnumConstantCase: lower_case
+  readability-identifier-naming.FunctionCase: lower_case
+  readability-identifier-naming.VariableCase: lower_case
+  readability-identifier-naming.ParameterCase: lower_case
+  readability-identifier-naming.MemberCase: lower_case
+  readability-identifier-naming.PrivateMemberSuffix: _
+  readability-identifier-naming.ProtectedMemberSuffix: _
+  readability-identifier-naming.TemplateParameterCase: CamelCase
+  readability-identifier-naming.MacroDefinitionCase: UPPER_CASE
+  # glibc's list of MT-unsafe functions, not the wider POSIX one: getenv is
+  # MT-safe there, and the integration test reads KAFKA_COROSIO_BROKER with it.
+  # strtok, localtime and the like stay flagged.
+  concurrency-mt-unsafe.FunctionSet: glibc
+  # Both enums hold wire values, which are int16 on the wire: Kafka error
+  # codes and api keys.
+  performance-enum-size.EnumIgnoreList: '::kafka_corosio::broker_error;::kafka_corosio::detail::api_key'

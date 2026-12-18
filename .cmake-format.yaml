@@ -1,0 +1,18 @@
+# cmake-format and cmake-lint (cmakelang 0.6.13) both read this file.
+# cmakelang does not run on Python 3.15: install it on 3.13, see the README.
+parse:
+  # Our own commands, so they are formatted and linted like built-in ones.
+  additional_commands:
+    kafka_corosio_target_defaults:
+      pargs: 1
+format:
+  line_width: 100
+  tab_size: 4
+  # Keep the closing paren on the last argument's line.
+  dangle_parens: false
+  # Wrap a call either onto one line or one argument group per line, never
+  # into a ragged block of arguments aligned after the open paren.
+  max_lines_hwrap: 0
+markup:
+  # Leave comments exactly as written: no reflowing, no ruler rewriting.
+  enable_markup: false

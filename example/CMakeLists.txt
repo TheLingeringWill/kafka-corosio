@@ -1,0 +1,3 @@
+add_executable(kafka_corosio_list_topics list_topics.cpp)
+target_link_libraries(kafka_corosio_list_topics PRIVATE kafka_corosio::kafka_corosio)
+kafka_corosio_target_defaults(kafka_corosio_list_topics)

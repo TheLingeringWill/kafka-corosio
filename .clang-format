@@ -1,0 +1,162 @@
+# Based on corosio's .clang-format, which says:
+#
+#   Copyright (c) 2026 Steve Gerbino
+#
+#   Distributed under the Boost Software License, Version 1.0. (See accompanying
+#   file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
+#
+#   Official repository: https://github.com/cppalliance/corosio
+#
+# So this code reads like capy and corosio: Allman braces, 80 columns, and the
+# return type of every top-level function on its own line, then its name:
+#
+#   int
+#   main()
+#   {
+#
+# Two differences from corosio:
+# - The return type gets its own line in declarations too, as in capy and the
+#   standard library (corosio: definitions only).
+# - Includes are sorted and grouped: own headers, then Boost
+#   (capy/corosio/test), then the standard library (corosio: as written).
+#
+# Option names are the clang-format 23 ones wherever clang-format 21 reads them
+# too, because clangd 21 formats this code in the editor and gives up on a file
+# it cannot read. Four keys keep their older spelling for that reason (marked
+# below); with clangd 23 they become SpaceInEmptyBraces: Never,
+# Cpp11BracedListStyle: AlignFirstComment, BreakAfterOpenBracket*, and
+# PackArguments/PackParameters.
+
+Language: Cpp
+Standard: c++20
+
+# Indentation
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+IndentCaseLabels: false
+IndentPPDirectives: None
+NamespaceIndentation: None
+
+# Brace wrapping - Allman style (opening brace on new line)
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterCaseLabel: true
+  AfterClass: true
+  AfterControlStatement: Always
+  AfterEnum: true
+  AfterFunction: true
+  AfterNamespace: false
+  AfterStruct: true
+  AfterUnion: true
+  AfterExternBlock: true
+  BeforeCatch: true
+  BeforeElse: true
+  BeforeLambdaBody: false
+  BeforeWhile: true
+  IndentBraces: false
+  SplitEmptyFunction: true
+  SplitEmptyRecord: false
+  SplitEmptyNamespace: false
+
+# Alignment
+# Still the clang-format 21 spelling (see the note at the top).
+AlignAfterOpenBracket: AlwaysBreak
+AlignConsecutiveAssignments: Consecutive
+AlignConsecutiveDeclarations: None
+AlignEscapedNewlines: Left
+AlignOperands: DontAlign
+AlignTrailingComments:
+  Kind: Always
+  OverEmptyLines: 0
+ContinuationIndentWidth: 4
+
+# Line breaking
+ColumnLimit: 80
+AllowShortBlocksOnASingleLine: Empty
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLambdasOnASingleLine: All
+AllowShortLoopsOnASingleLine: false
+BreakAfterReturnType: TopLevel
+AlwaysBreakBeforeMultilineStrings: false
+BreakTemplateDeclarations: Yes
+# Still the clang-format 21 spelling (see the note at the top).
+BinPackArguments: true
+BinPackParameters: OnePerLine
+BreakBeforeBinaryOperators: None
+BreakBeforeTernaryOperators: true
+BreakConstructorInitializers: BeforeComma
+BreakInheritanceList: BeforeComma
+BreakStringLiterals: true
+
+# Spaces
+SpaceAfterCStyleCast: false
+SpaceAfterLogicalNot: false
+SpaceAfterTemplateKeyword: false
+SpaceBeforeAssignmentOperators: true
+SpaceBeforeCpp11BracedList: false
+SpaceBeforeCtorInitializerColon: true
+SpaceBeforeInheritanceColon: true
+SpaceBeforeParens: ControlStatements
+SpaceBeforeRangeBasedForLoopColon: true
+SpaceBeforeSquareBrackets: false
+# Still the clang-format 21 spelling (see the note at the top).
+SpaceInEmptyBlock: false
+SpacesBeforeTrailingComments: 1
+SpacesInAngles: Never
+SpacesInContainerLiterals: false
+SpacesInParens: Never
+SpacesInSquareBrackets: false
+
+# Pointer and reference alignment
+DerivePointerAlignment: false
+PointerAlignment: Left
+
+# Include sorting
+IncludeBlocks: Regroup
+SortIncludes:
+  Enabled: true
+  IgnoreCase: false
+
+# Other
+AccessModifierOffset: -4
+AllowAllArgumentsOnNextLine: true
+AllowAllParametersOfDeclarationOnNextLine: true
+CompactNamespaces: false
+# Still the clang-format 21 spelling (see the note at the top).
+Cpp11BracedListStyle: true
+EmptyLineBeforeAccessModifier: Always
+FixNamespaceComments: true
+IndentAccessModifiers: false
+IndentWrappedFunctionNames: false
+InsertBraces: false
+InsertNewlineAtEOF: true
+KeepEmptyLines:
+  AtStartOfBlock: false
+MaxEmptyLinesToKeep: 1
+PackConstructorInitializers: CurrentLine
+ReflowComments: Never
+SeparateDefinitionBlocks: Leave
+ShortNamespaceLines: 0
+
+# Penalties
+PenaltyBreakAssignment: 2
+PenaltyBreakBeforeFirstCallParameter: 1
+PenaltyBreakComment: 300
+PenaltyBreakFirstLessLess: 120
+PenaltyBreakString: 1000
+PenaltyExcessCharacter: 1000000
+PenaltyReturnTypeOnItsOwnLine: 0
+
+# Include groups
+IncludeCategories:
+  - Regex: '^<kafka_corosio/'
+    Priority: 1
+  - Regex: '^<boost/'
+    Priority: 2
+  - Regex: '^<[a-z_]+>$'
+    Priority: 3
+  - Regex: '.*'
+    Priority: 4

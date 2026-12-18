@@ -1,0 +1,5 @@
+---
+# Tests use the root config, minus checks that fight Boost.Test's macros.
+InheritParentConfig: true
+Checks: >
+  -misc-use-internal-linkage
